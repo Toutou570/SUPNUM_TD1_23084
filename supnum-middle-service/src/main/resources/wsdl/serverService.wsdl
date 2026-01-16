@@ -1,0 +1,281 @@
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:sch="http://www.supnum.com/supnum_api/server"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:tns="http://www.supnum.com/supnum_api/server"
+                  targetNamespace="http://www.supnum.com/supnum_api/server">
+
+    <wsdl:types>
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                   targetNamespace="http://www.supnum.com/supnum_api/server"
+                   elementFormDefault="qualified">
+
+            <xs:element name="createServerRequest">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="name" type="xs:string"/>
+                        <xs:element name="ipAddress" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="createServerResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="server" type="tns:Server"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+
+            <xs:element name="listServersRequest">
+                <xs:complexType/>
+            </xs:element>
+            <xs:element name="listServersResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="server" type="tns:Server" minOccurs="0" maxOccurs="unbounded"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+
+            <xs:element name="getServerStatusRequest">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="id" type="xs:long"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getServerStatusResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="status" type="xs:boolean"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+
+            <xs:element name="startServerRequest">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="id" type="xs:long"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="startServerResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="server" type="tns:Server"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+
+            <xs:element name="stopServerRequest">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="id" type="xs:long"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="stopServerResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="server" type="tns:Server"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+
+            <xs:element name="renameServerRequest">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="id" type="xs:long"/>
+                        <xs:element name="newName" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="renameServerResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="server" type="tns:Server"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+
+            <xs:element name="deleteServerRequest">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="id" type="xs:long"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="deleteServerResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="message" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+
+            <xs:complexType name="Server">
+                <xs:sequence>
+                    <xs:element name="id" type="xs:long"/>
+                    <xs:element name="name" type="xs:string"/>
+                    <xs:element name="ipAddress" type="xs:string"/>
+                    <xs:element name="status" type="xs:boolean"/>
+                </xs:sequence>
+            </xs:complexType>
+
+        </xs:schema>
+    </wsdl:types>
+
+    <wsdl:message name="createServerRequest">
+        <wsdl:part element="tns:createServerRequest" name="createServerRequest"/>
+    </wsdl:message>
+    <wsdl:message name="createServerResponse">
+        <wsdl:part element="tns:createServerResponse" name="createServerResponse"/>
+    </wsdl:message>
+
+    <wsdl:message name="listServersRequest">
+        <wsdl:part element="tns:listServersRequest" name="listServersRequest"/>
+    </wsdl:message>
+    <wsdl:message name="listServersResponse">
+        <wsdl:part element="tns:listServersResponse" name="listServersResponse"/>
+    </wsdl:message>
+
+    <wsdl:message name="getServerStatusRequest">
+        <wsdl:part element="tns:getServerStatusRequest" name="getServerStatusRequest"/>
+    </wsdl:message>
+    <wsdl:message name="getServerStatusResponse">
+        <wsdl:part element="tns:getServerStatusResponse" name="getServerStatusResponse"/>
+    </wsdl:message>
+
+    <wsdl:message name="startServerRequest">
+        <wsdl:part element="tns:startServerRequest" name="startServerRequest"/>
+    </wsdl:message>
+    <wsdl:message name="startServerResponse">
+        <wsdl:part element="tns:startServerResponse" name="startServerResponse"/>
+    </wsdl:message>
+
+    <wsdl:message name="stopServerRequest">
+        <wsdl:part element="tns:stopServerRequest" name="stopServerRequest"/>
+    </wsdl:message>
+    <wsdl:message name="stopServerResponse">
+        <wsdl:part element="tns:stopServerResponse" name="stopServerResponse"/>
+    </wsdl:message>
+
+    <wsdl:message name="renameServerRequest">
+        <wsdl:part element="tns:renameServerRequest" name="renameServerRequest"/>
+    </wsdl:message>
+    <wsdl:message name="renameServerResponse">
+        <wsdl:part element="tns:renameServerResponse" name="renameServerResponse"/>
+    </wsdl:message>
+
+    <wsdl:message name="deleteServerRequest">
+        <wsdl:part element="tns:deleteServerRequest" name="deleteServerRequest"/>
+    </wsdl:message>
+    <wsdl:message name="deleteServerResponse">
+        <wsdl:part element="tns:deleteServerResponse" name="deleteServerResponse"/>
+    </wsdl:message>
+
+
+    <wsdl:portType name="ServerPort">
+        <wsdl:operation name="createServer">
+            <wsdl:input message="tns:createServerRequest"/>
+            <wsdl:output message="tns:createServerResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="listServers">
+            <wsdl:input message="tns:listServersRequest"/>
+            <wsdl:output message="tns:listServersResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="getServerStatus">
+            <wsdl:input message="tns:getServerStatusRequest"/>
+            <wsdl:output message="tns:getServerStatusResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="startServer">
+            <wsdl:input message="tns:startServerRequest"/>
+            <wsdl:output message="tns:startServerResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="stopServer">
+            <wsdl:input message="tns:stopServerRequest"/>
+            <wsdl:output message="tns:stopServerResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="renameServer">
+            <wsdl:input message="tns:renameServerRequest"/>
+            <wsdl:output message="tns:renameServerResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="deleteServer">
+            <wsdl:input message="tns:deleteServerRequest"/>
+            <wsdl:output message="tns:deleteServerResponse"/>
+        </wsdl:operation>
+    </wsdl:portType>
+
+    <wsdl:binding name="ServerPortSoap11" type="tns:ServerPort">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="createServer">
+            <soap:operation soapAction="http://www.supnum.com/supnum_api/server/createServer"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="listServers">
+            <soap:operation soapAction="http://www.supnum.com/supnum_api/server/listServers"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getServerStatus">
+            <soap:operation soapAction="http://www.supnum.com/supnum_api/server/getServerStatus"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="startServer">
+            <soap:operation soapAction="http://www.supnum.com/supnum_api/server/startServer"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="stopServer">
+            <soap:operation soapAction="http://www.supnum.com/supnum_api/server/stopServer"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="renameServer">
+            <soap:operation soapAction="http://www.supnum.com/supnum_api/server/renameServer"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="deleteServer">
+            <soap:operation soapAction="http://www.supnum.com/supnum_api/server/deleteServer"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+
+    <wsdl:service name="ServerPortService">
+        <wsdl:port binding="tns:ServerPortSoap11" name="ServerPortSoap11">
+            <soap:address location="http://localhost:8081/ws/servers"/>
+        </wsdl:port>
+    </wsdl:service>
+
+</wsdl:definitions>
